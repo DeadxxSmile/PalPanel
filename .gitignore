@@ -1,0 +1,44 @@
+# ── Dependencies ─────────────────────────────────────────────
+node_modules/
+
+# ── Build output (Vite renderer + electron-builder installers) ──
+build/
+dist/
+out/
+.vite/
+
+# ── Electron builder cache ────────────────────────────────────
+.electron-builder-cache/
+
+# ── Environment files ─────────────────────────────────────────
+.env.local
+.env.*.local
+
+# ── Logs ──────────────────────────────────────────────────────
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+logs/
+
+# ── OS files ──────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ── Editor / IDE ──────────────────────────────────────────────
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ── Package lock (remove this line if you want to commit it) ──
+package-lock.json

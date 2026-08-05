@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PalPanel — Palworld server settings editor</title>
+  <meta name="description" content="PalPanel is a free, open-source Windows desktop app for editing Palworld server settings. Every setting explained in plain English, with safe byte-exact export to PalWorldSettings.ini or WorldOption.sav.">
+  <meta property="og:title" content="PalPanel">
+  <meta property="og:description" content="Free desktop editor for Palworld server settings — all 119 settings explained, with safe export to .ini or .sav.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0d1117">
+  <link rel="icon" type="image/png" href="PalPanel.png">
+  <style>
+    :root {
+      --bg: #0d1117; --surface: #161c26; --elevated: #1e2633;
+      --border: #2c3646; --border-subtle: #1c2430;
+      --text: #eef2f7; --text-2: #c3ccd8; --muted: #8b96a5;
+      --accent: #2f8fd6; --accent-bright: #4fabee; --accent-dim: #16416b;
+      --amber: #fad878; --amber-bg: #4a3800;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+    header { padding: 72px 0 48px; text-align: center; }
+    .logo { width: 72px; height: 72px; margin-bottom: 18px; }
+    h1 { font-size: 42px; letter-spacing: -0.5px; }
+    .tagline { font-size: 19px; color: var(--text-2); margin: 10px auto 0; max-width: 620px; }
+    .cta-row { display: flex; gap: 12px; justify-content: center; margin-top: 28px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 12px 22px; border-radius: 9px;
+      font-size: 15.5px; font-weight: 600; text-decoration: none;
+      transition: background 0.13s, border-color 0.13s;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-bright); }
+    .btn-secondary { background: var(--elevated); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--accent); }
+    section { padding: 34px 0; border-top: 1px solid var(--border-subtle); }
+    h2 { font-size: 24px; margin-bottom: 18px; }
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+    .feature {
+      background: var(--surface); border: 1px solid var(--border-subtle);
+      border-radius: 12px; padding: 18px;
+    }
+    .feature h3 { font-size: 16px; margin-bottom: 6px; color: var(--accent-bright); }
+    .feature p { font-size: 14.5px; color: var(--text-2); }
+    .safety {
+      background: var(--surface); border: 1px solid var(--border-subtle);
+      border-radius: 12px; padding: 22px;
+    }
+    .safety ul { margin: 10px 0 0 20px; color: var(--text-2); }
+    .safety li { margin-bottom: 7px; }
+    .safety strong { color: var(--text); }
+    code {
+      background: var(--elevated); border: 1px solid var(--border-subtle);
+      border-radius: 5px; padding: 1px 6px;
+      font-family: 'Cascadia Code', Consolas, monospace; font-size: 0.9em;
+      color: var(--amber);
+    }
+    .note {
+      margin-top: 14px; padding: 12px 14px; border-radius: 9px;
+      background: var(--amber-bg); color: var(--amber); font-size: 14px;
+    }
+    footer { padding: 36px 0 44px; text-align: center; color: var(--muted); font-size: 13.5px; }
+    footer a { color: var(--accent-bright); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <header>
+      <svg class="logo" viewBox="0 0 18 18" aria-hidden="true">
+        <circle cx="9" cy="9" r="8" fill="none" stroke="#4fabee" stroke-width="1.4" />
+        <path d="M1 9 H6.4" stroke="#4fabee" stroke-width="1.4" />
+        <path d="M11.6 9 H17" stroke="#4fabee" stroke-width="1.4" />
+        <circle cx="9" cy="9" r="2.6" fill="none" stroke="#4fabee" stroke-width="1.4" />
+      </svg>
+      <h1>PalPanel</h1>
+      <p class="tagline">A free desktop editor for Palworld server settings. Every one of the 119 settings on a card, explained in plain English — sliders, toggles, and tooltips instead of a wall of ini text.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/DeadxxSmile/PalPanel/releases/latest">Download for Windows</a>
+        <a class="btn btn-secondary" href="https://github.com/DeadxxSmile/PalPanel">View on GitHub</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Features</h2>
+      <div class="features">
+        <div class="feature">
+          <h3>Every setting explained</h3>
+          <p>Hover the ⓘ on any card for a plain-English description — what it does, what the units are, and when to touch it.</p>
+        </div>
+        <div class="feature">
+          <h3>Import anything</h3>
+          <p>Paste a whole <code>PalWorldSettings.ini</code>, just the OptionSettings line, or bare Key=Value pairs — or upload a <code>.ini</code> / <code>WorldOption.sav</code> directly.</p>
+        </div>
+        <div class="feature">
+          <h3>Export safely</h3>
+          <p>Save a ready-to-use .ini, copy the full text for panel file managers, or write changes back into a co-op world's <code>WorldOption.sav</code>.</p>
+        </div>
+        <div class="feature">
+          <h3>Danger flagged</h3>
+          <p>Hardcore mode, permanent Pal death, guild auto-delete and friends carry visible warnings — and hard config errors (port collisions, empty crossplay list) block export.</p>
+        </div>
+        <div class="feature">
+          <h3>Search everything</h3>
+          <p>Filter all 119 settings by name, internal key, or description text. Categories collapse out of the way.</p>
+        </div>
+        <div class="feature">
+          <h3>Remembers your setup</h3>
+          <p>Optional persistence keeps your values between app restarts — stored in PalPanel's own data folder, never in game files.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Built not to brick your server</h2>
+      <div class="safety">
+        <ul>
+          <li><strong>Byte-exact baseline.</strong> Untouched settings re-emit exactly as the official default file has them — a no-changes export is byte-identical to the stock <code>PalWorldSettings.ini</code>.</li>
+          <li><strong>Unknown keys survive.</strong> Settings added by future game patches are preserved verbatim, never silently dropped.</li>
+          <li><strong>Sav round-trips only.</strong> <code>WorldOption.sav</code> export works by rewriting a loaded file — the original game-version header is preserved byte-for-byte, and a timestamped <code>.bak</code> is created when overwriting.</li>
+          <li><strong>Refuses to guess.</strong> Unrecognized save formats produce a clear error instead of a corrupted file.</li>
+        </ul>
+        <div class="note">PalPanel edits config files only — it never connects to your server or touches game folders on its own. Restart the server (or reload the world) after replacing a file.</div>
+      </div>
+    </section>
+
+    <footer>
+      Free &amp; open source under <a href="https://github.com/DeadxxSmile/PalPanel/blob/main/LICENSE">GPL-3.0</a>.
+      Not affiliated with Pocketpair — Palworld is a trademark of Pocketpair, Inc.
+    </footer>
+
+  </div>
+</body>
+</html>
